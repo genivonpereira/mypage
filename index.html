@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="pt-BR" data-bs-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Genivon Pereira Barbosa | Professor EBTT & Desenvolvedor</title>
+    <meta
+      name="description"
+      content="Portfólio profissional de Genivon Pereira Barbosa, Professor EBTT de Informática no IFPA Campus Conceição do Araguaia, Coordenador de Curso e Desenvolvedor Web & Mobile."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <style>
+      :root {
+        --brand-cyan: #06b6d4;
+        --brand-cyan-dark: #0891b2;
+        --brand-blue: #2563eb;
+        --font-sans: "Inter", sans-serif;
+      }
+
+      /* Fundo escuro puxando para o azul-escuro (preservando o modo claro) */
+      [data-bs-theme="dark"] {
+        --bs-body-bg: #0f172a;
+        --bs-body-bg-rgb: 15, 23, 42;
+        --bs-tertiary-bg: #1e293b;
+        --bs-tertiary-bg-rgb: 30, 41, 59;
+        --bs-border-color: #1e293b;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: var(--font-sans);
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease;
+      }
+      .navbar-custom {
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--bs-border-color);
+        background-color: rgba(var(--bs-body-bg-rgb), 0.85);
+      }
+      .brand-logo {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: linear-gradient(
+          135deg,
+          var(--brand-cyan),
+          var(--brand-blue)
+        );
+        color: #fff;
+        font-weight: 800;
+        font-size: 0.9rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .hero-section {
+        position: relative;
+        padding-top: 7.5rem;
+        padding-bottom: 5rem;
+        overflow: hidden;
+        background: radial-gradient(
+          circle at 50% 0%,
+          rgba(6, 182, 212, 0.16) 0%,
+          transparent 60%
+        );
+      }
+      .hero-avatar-wrapper {
+        position: relative;
+        display: inline-block;
+        padding: 6px;
+        border-radius: 50%;
+        background: linear-gradient(
+          135deg,
+          var(--brand-cyan),
+          var(--brand-blue)
+        );
+        box-shadow: 0 20px 45px rgba(6, 182, 212, 0.2);
+      }
+      .hero-avatar {
+        width: 240px;
+        height: 240px;
+        object-fit: cover;
+        object-position: center top;
+        border-radius: 50%;
+        display: block;
+        background-color: var(--bs-body-bg);
+      }
+      @media (min-width: 992px) {
+        .hero-avatar {
+          width: 310px;
+          height: 310px;
+        }
+      }
+      .text-gradient {
+        background: linear-gradient(
+          90deg,
+          var(--brand-cyan),
+          var(--brand-blue)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .text-justify {
+        text-align: justify;
+        text-justify: inter-word;
+        hyphens: auto;
+      }
+      .btn-cyan {
+        background-color: var(--brand-cyan-dark);
+        border-color: var(--brand-cyan-dark);
+        color: #fff;
+        font-weight: 600;
+      }
+      .btn-cyan:hover {
+        background-color: var(--brand-cyan);
+        border-color: var(--brand-cyan);
+        color: #fff;
+      }
+      .card-modern {
+        border-radius: 1rem;
+        border: 1px solid var(--bs-border-color);
+      }
+      .icon-box {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background-color: rgba(6, 182, 212, 0.12);
+        color: var(--brand-cyan);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+      }
+      @keyframes pulse-dot {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.45;
+          transform: scale(0.85);
+        }
+      }
+      .pulse-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        display: inline-block;
+        animation: pulse-dot 1.8s infinite ease-in-out;
+      }
+      .timeline {
+        position: relative;
+        padding-left: 2rem;
+        border-left: 2px solid var(--bs-border-color);
+        margin-left: 0.75rem;
+      }
+      .timeline-item {
+        position: relative;
+        margin-bottom: 2rem;
+      }
+      .timeline-dot {
+        position: absolute;
+        left: calc(-2rem - 9px);
+        top: 1.5rem;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background-color: var(--bs-secondary-color);
+        border: 3px solid var(--bs-body-bg);
+      }
+      .timeline-dot.active {
+        background-color: var(--brand-cyan);
+        box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.2);
+      }
+      .tech-badge {
+        font-size: 0.78rem;
+        font-weight: 500;
+        padding: 0.4rem 0.75rem;
+        border-radius: 999px;
+        background-color: rgba(6, 182, 212, 0.1);
+        color: var(--brand-cyan);
+        border: 1px solid rgba(6, 182, 212, 0.2);
+      }
+      .status-development {
+        background: linear-gradient(135deg, #facc15, #f59e0b);
+        color: #422006;
+        border: 1px solid #eab308;
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 0.35rem 0.75rem;
+        box-shadow: 0 0.25rem 0.75rem rgba(245, 158, 11, 0.25);
+      }
+      .status-development:disabled {
+        opacity: 1;
+      }
+      .status-development__gear {
+        display: inline-block;
+        margin-right: 0.25rem;
+        animation:
+          gear-highlight 1.8s ease-in-out infinite,
+          gear-spin 3s linear infinite;
+      }
+      @keyframes gear-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes gear-highlight {
+        0%,
+        100% {
+          color: #422006;
+          filter: drop-shadow(0 0 0 transparent);
+        }
+        50% {
+          color: #ffffff;
+          filter: drop-shadow(0 0 0.35rem rgba(255, 255, 255, 0.9));
+        }
+      }
+      .section-alt {
+        background-color: rgba(var(--bs-tertiary-bg-rgb), 0.55);
+        border-top: 1px solid var(--bs-border-color);
+        border-bottom: 1px solid var(--bs-border-color);
+      }
+      .section-label {
+        color: var(--brand-cyan);
+        font-weight: 700;
+        font-size: 0.8rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .material-thumb {
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        width: 100%;
+        border-bottom: 1px solid var(--bs-border-color);
+        background-color: var(--bs-tertiary-bg);
+      }
+      .material-card {
+        overflow: hidden;
+        transition:
+          transform 0.25s ease,
+          border-color 0.25s ease;
+      }
+      .material-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(6, 182, 212, 0.55);
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg fixed-top navbar-custom py-2">
+      <div class="container">
+        <a
+          class="navbar-brand d-flex align-items-center gap-2 fw-bold"
+          href="#inicio"
+        >
+          <span class="brand-logo">GB</span>
+          <span class="d-none d-sm-inline">Genivon Barbosa</span>
+        </a>
+
+        <div class="d-flex align-items-center gap-2 order-lg-last">
+          <button
+            id="theme-toggle"
+            class="btn btn-outline-secondary btn-sm rounded-3 px-3 py-2"
+            type="button"
+            aria-label="Alternar tema claro/escuro"
+            title="Alternar tema"
+          >
+            <i id="theme-icon" class="fa-solid fa-sun"></i>
+          </button>
+          <button
+            class="navbar-toggler border-0 shadow-none"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+            aria-controls="navbarNav"
+            aria-expanded="false"
+            aria-label="Abrir navegação"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+
+        <div
+          class="collapse navbar-collapse justify-content-lg-end me-lg-3"
+          id="navbarNav"
+        >
+          <ul class="navbar-nav gap-1 mt-3 mt-lg-0">
+            <li class="nav-item">
+              <a class="nav-link fw-medium px-3" href="#sobre">Sobre</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link fw-medium px-3" href="#trajetoria"
+                >Trajetória</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link fw-medium px-3" href="#projetos">Projetos</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link fw-medium px-3" href="#materiais">Materiais</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link fw-medium px-3" href="#contato">Contato</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <!-- ================================================================= -->
+      <!-- 2. HERO SECTION (TEXTO À ESQUERDA + AVATAR CIRCULAR À DIREITA)    -->
+      <!-- ================================================================= -->
+      <section id="inicio" class="hero-section">
+        <div class="container py-lg-5">
+          <div class="row align-items-center g-5">
+            <div class="col-lg-8">
+              <!-- Badge -->
+              <div
+                class="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill border border-info-subtle bg-info-subtle text-info-emphasis small fw-semibold mb-4"
+              >
+                <span
+                  class="pulse-dot"
+                  style="background-color: var(--brand-cyan)"
+                ></span>
+                Professor EBTT • Coordenador de Curso • IFPA
+              </div>
+
+              <h1 class="display-4 fw-extrabold tracking-tight mb-3">
+                Genivon Pereira Barbosa
+              </h1>
+
+              <p class="fs-6 fw-semibold text-gradient mb-4">
+                Professor EBTT de Informática | Coordenador de Curso |
+                Desenvolvedor Web, Banco de Dados &amp; Mobile
+              </p>
+
+              <p class="lead text-body-secondary mb-5" style="max-width: 680px">
+                Educador de tecnologia dedicado à formação prática e
+                transformadora. No Instituto Federal do Pará (IFPA), uno gestão
+                acadêmica, ensino <em>mão na massa</em>, desenvolvimento de
+                software e educação inclusiva.
+              </p>
+
+              <!-- Botões de Ação -->
+              <div class="d-flex flex-wrap gap-3 mb-2">
+                <a
+                  href="#projetos"
+                  class="btn btn-cyan btn-lg rounded-3 px-4 d-inline-flex align-items-center gap-2"
+                >
+                  <i class="fa-solid fa-layer-group"></i>
+                  Ver Projetos
+                </a>
+                <a
+                  href="#contato"
+                  class="btn btn-outline-secondary btn-lg rounded-3 px-4 btn-hover-lift d-inline-flex align-items-center gap-2"
+                >
+                  <i class="fa-solid fa-envelope"></i>
+                  Entrar em Contato
+                </a>
+              </div>
+            </div>
+
+            <!-- Imagem de representação em círculo à direita -->
+            <div class="col-lg-4 text-center">
+              <div class="hero-avatar-wrapper">
+                <img
+                  src="assets/img/genivon.jpeg"
+                  alt="Ilustração representando Genivon Pereira Barbosa"
+                  class="hero-avatar img-fluid"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="sobre" class="py-5 section-alt">
+        <div class="container py-4">
+          <div class="row g-5 align-items-start">
+            <div class="col-lg-4">
+              <span class="section-label">Perfil</span>
+              <h2 class="h1 fw-bold mt-2 mb-3">Sobre Mim</h2>
+              <p class="text-body-secondary mb-0 text-justify">
+                Educação tecnológica orientada à prática, gestão acadêmica e
+                inclusão em sala de aula.
+              </p>
+            </div>
+            <div class="col-lg-8">
+              <p class="text-body-secondary fs-6 lh-lg text-justify">
+                Sou
+                <strong class="text-body-emphasis"
+                  >Bacharel em Sistemas de Informação</strong
+                >
+                e educador de tecnologia com foco na formação prática de
+                técnicos e tecnólogos em Computação e Desenvolvimento de
+                Software.
+              </p>
+              <p class="text-body-secondary fs-6 lh-lg text-justify">
+                Atualmente atuo como
+                <strong class="text-body-emphasis"
+                  >Professor efetivo EBTT em Informática</strong
+                >
+                no Instituto Federal do Pará (<strong class="text-body-emphasis"
+                  >IFPA Campus Conceição do Araguaia</strong
+                >), onde também exerço as funções de
+                <strong class="text-body-emphasis"
+                  >Coordenador do Curso Técnico em Informática </strong
+                >,
+                <strong class="text-body-emphasis"
+                  >Presidente da Comissão de Permanência e Êxito</strong
+                >
+                e
+                <strong class="text-body-emphasis"
+                  >Coordenador Local de projetos</strong
+                >.
+              </p>
+              <p class="text-body-secondary fs-6 lh-lg mb-4 text-justify">
+                Defendo uma metodologia <em>mão na massa</em> aliada à inclusão,
+                buscando constantemente tornar o ensino de tecnologia acessível
+                — incluindo a adaptação de materiais didáticos para estudantes
+                de acordo com suas necessidades — e conectar os alunos a projetos com impacto real.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="trajetoria" class="py-5">
+        <div class="container py-4">
+          <span class="section-label">Experiência Acadêmica</span>
+          <h2 class="h1 fw-bold mt-2 mb-4">Trajetória na Docência</h2>
+          <div class="timeline">
+            <div class="timeline-item">
+              <span class="timeline-dot active"></span>
+              <div class="card card-modern p-4">
+                <h3 class="h5 fw-bold mb-2">
+                  Professor EBTT Efetivo de Informática &amp; Coordenador de
+                  Curso
+                </h3>
+                <p class="text-body-secondary small lh-lg mb-0 text-justify">
+                  IFPA • Campus Conceição do Araguaia. Atuação na docência e
+                  gestão acadêmica.
+                </p>
+              </div>
+            </div>
+            <!-- Trabalho no IFTO -->
+            <div class="timeline-item">
+              <span class="timeline-dot"></span>
+              <div class="card card-modern p-4">
+                <h3 class="h5 fw-bold mb-2">
+                  Professor Substituto — Análise e Desenvolvimento de Sistemas
+                </h3>
+                <p class="text-body-secondary small lh-lg mb-0 text-justify">
+                  IFTO • Ensino Superior. Docência em disciplinas práticas de
+                  desenvolvimento de software.
+                </p>
+              </div>
+            </div>
+            <!-- Trabalho no SENAI -->
+            <div class="timeline-item">
+              <span class="timeline-dot"></span>
+              <div class="card card-modern p-4">
+                <h3 class="h5 fw-bold mb-2">
+                  Instrutor 3 — Cursos Técnicos em Informática para Internet e Desenvolvimento de Sistemas durante 10 anos
+                </h3>
+                <p class="text-body-secondary small lh-lg mb-0 text-justify">
+                  SENAI • Docência no Ensino Tecnico Médio Profissional, Qualificação Profissional, Aperfeiçoamento Profissional e Formação Inicial.
+                </p>
+              </div>
+            </div>
+            <!-- fim de trabalho  -->
+          </div>
+        </div>
+      </section>
+      <section id="projetos" class="py-5 section-alt">
+        <div class="container py-4">
+          <span class="section-label">Portfólio &amp; Extensão</span>
+          <h2 class="h1 fw-bold mt-2 mb-4">Projetos em Destaque</h2>
+          <div class="row g-4">
+            <div class="col-md-4">
+              <div class="card card-modern h-100 p-4 bg-body">
+                <button
+                  type="button"
+                  class="btn status-development rounded-pill mb-3"
+                  disabled
+                >
+                  <span class="status-development__gear" aria-hidden="true"
+                    >⚙</span
+                  >
+                  Em desenvolvimento
+                </button>
+                <h3 class="h5 fw-bold mb-2">
+                  Simulador de Voo em Asa Delta com RV
+                </h3>
+                <p class="text-body-secondary small lh-lg text-justify">
+                  Protótipo educacional de baixo custo integrando Arduino,
+                  potenciômetros, FlightGear, vJoy, Python e VR Box.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card card-modern h-100 p-4 bg-body">
+                <h3 class="h5 fw-bold mb-2">
+                  Chatbots de Utilidade Local com IA
+                </h3>
+                <p class="text-body-secondary small lh-lg text-justify">
+                  Coordenação de projeto junto aos estudantes no desenvolvimento
+                  de chatbots baseados em árvore de decisão.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card card-modern h-100 p-4 bg-body">
+                <h3 class="h5 fw-bold mb-2">
+                  Aplicações Educacionais &amp; Gestão
+                </h3>
+                <p class="text-body-secondary small lh-lg text-justify">
+                  Sistemas em Google AppSheet e simuladores interativos em
+                  HTML/JS.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 6. MATERIAIS DIDÁTICOS & VÍDEOS (INFOGRÁFICOS / VEO / FLOW / VIDS)-->
+      <!-- ================================================================= -->
+      <section id="materiais" class="py-5">
+        <div class="container py-4">
+          <div
+            class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4"
+          >
+            <div>
+              <span class="section-label">Recursos Educacionais</span>
+              <h2 class="h1 fw-bold mt-2 mb-2">
+                Materiais Didáticos &amp; Vídeos
+              </h2>
+              <p
+                class="text-body-secondary mb-0 text-justify"
+                style="max-width: 680px"
+              >
+                Infográficos visuais, resumos práticos e videoaulas produzidas
+                com <strong>Google Veo</strong>, <strong>Google Flow</strong> e
+                <strong>Google Vids</strong> para apoiar os estudantes dentro e
+                fora da sala de aula.
+              </p>
+            </div>
+
+            <!-- Filtros -->
+            <div
+              class="btn-group flex-shrink-0"
+              role="group"
+              aria-label="Filtrar materiais"
+            >
+              <button
+                type="button"
+                class="btn btn-cyan btn-sm px-3 filter-btn active"
+                data-filter="todos"
+              >
+                Todos
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-secondary btn-sm px-3 filter-btn"
+                data-filter="card"
+              >
+                Infográficos
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-secondary btn-sm px-3 filter-btn"
+                data-filter="video"
+              >
+                Vídeos
+              </button>
+            </div>
+          </div>
+
+          <!-- Grade onde os cards são renderizados automaticamente via JavaScript -->
+          <div id="materiais-grid" class="row g-4"></div>
+        </div>
+      </section>
+
+      <section id="contato" class="py-5 section-alt">
+        <div class="container py-4 text-center">
+          <span class="section-label">Conexão</span>
+          <h2 class="h1 fw-bold mt-2 mb-3">Vamos conversar?</h2>
+          <p
+            class="text-body-secondary mx-auto mb-4 text-justify"
+            style="max-width: 600px"
+          >
+            Aberto a parcerias em projetos de pesquisa, extensão,
+            desenvolvimento de software e convites para palestras ou bancas
+            acadêmicas.
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer class="py-4 text-center">
+      <div class="container">
+        <p class="small text-body-secondary mb-0">
+          &copy; 2026 Genivon Pereira Barbosa • Desenvolvido com Bootstrap 5
+        </p>
+      </div>
+    </footer>
+
+    <!-- Modal para ampliar Infográficos ou assistir Vídeos -->
+    <div
+      class="modal fade"
+      id="materialModal"
+      tabindex="-1"
+      aria-labelledby="materialModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-body border rounded-4 overflow-hidden">
+          <div class="modal-header border-bottom">
+            <div>
+              <span
+                id="materialModalBadge"
+                class="badge bg-info-subtle text-info-emphasis mb-1"
+              ></span>
+              <h5 class="modal-title fw-bold mb-0" id="materialModalLabel"></h5>
+            </div>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Fechar"
+            ></button>
+          </div>
+          <div
+            class="modal-body p-0 bg-black text-center"
+            id="materialModalBody"
+          ></div>
+          <div class="modal-footer justify-content-between border-top">
+            <p
+              id="materialModalDesc"
+              class="small text-body-secondary mb-0 text-justify"
+            ></p>
+            <button
+              type="button"
+              class="btn btn-outline-secondary btn-sm rounded-3"
+              data-bs-dismiss="modal"
+            >
+              Fechar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      (function () {
+        // 1. Alternância de Tema (Claro / Escuro)
+        const htmlEl = document.documentElement;
+        const toggleBtn = document.getElementById("theme-toggle");
+        const themeIcon = document.getElementById("theme-icon");
+        if (toggleBtn && themeIcon) {
+          toggleBtn.addEventListener("click", function () {
+            const next =
+              htmlEl.getAttribute("data-bs-theme") === "dark"
+                ? "light"
+                : "dark";
+            htmlEl.setAttribute("data-bs-theme", next);
+            themeIcon.className =
+              next === "dark" ? "fa-solid fa-sun" : "fa-solid fa-moon";
+          });
+        }
+
+        // 2. LISTA DE MATERIAIS E VÍDEOS (ADICIONE NOVOS ITENS AQUI FACILMENTE!)
+        const materiaisData = [
+          {
+            type: "card",
+            badge: "Infográfico • CSS3",
+            title: "Flexbox CSS: Guia Completo",
+            description:
+              "Organize seus elementos de forma flexível, simples e responsiva com display: flex, flex-direction, justify-content e align-items.",
+            mediaUrl: "assets/Infografico-Completo-CSS-Flexbox.png",
+            alt: "Infográfico Completo sobre CSS Flexbox",
+            tool: "Card Didático",
+          },
+          {
+            type: "card",
+            badge: "Rows • Coluns • Flutter",
+            title: "Rows e Columns: Guia Completo",
+            description:
+              "Organize seus elementos no Flutter de forma flexível, simples e responsiva com Row, Column, MainAxisAlignment e CrossAxisAlignment.",
+            mediaUrl: "assets/Linhas_colunas_Flutter.png",
+            alt: "Infográfico Completo sobre Flutter Rows e Columns",
+            tool: "Card Didático",
+          },
+          {
+            type: "video",
+            badge: "Vídeo • Google Veo",
+            title: "Introdução ao Desenvolvimento Web",
+            description:
+              "Espaço reservado para seu vídeo gerado no Google Veo. Substitua o link no código pelo seu vídeo (.mp4 ou YouTube/Drive embed).",
+            thumbUrl:
+              "https://placehold.co/960x600/082f49/22d3ee?text=V%C3%ADdeo+%E2%80%A2+Google+Veo",
+            mediaUrl: "",
+            tool: "Google Veo",
+          },
+          {
+            type: "video",
+            badge: "Vídeo • Google Flow / Vids",
+            title: "Lógica de Programação na Prática",
+            description:
+              "Espaço reservado para videoaulas e explicações visuais criadas no Google Flow ou Google Vids.",
+            thumbUrl:
+              "https://placehold.co/960x600/1e1b4b/818cf8?text=V%C3%ADdeo+%E2%80%A2+Google+Flow+%2F+Vids",
+            mediaUrl: "",
+            tool: "Google Flow / Vids",
+          },
+        ];
+
+        const grid = document.getElementById("materiais-grid");
+        const filterBtns = document.querySelectorAll(".filter-btn");
+        const modalEl = document.getElementById("materialModal");
+        const modalTitle = document.getElementById("materialModalLabel");
+        const modalBadge = document.getElementById("materialModalBadge");
+        const modalBody = document.getElementById("materialModalBody");
+        const modalDesc = document.getElementById("materialModalDesc");
+        const bsModal = modalEl ? new bootstrap.Modal(modalEl) : null;
+
+        function openModal(item) {
+          if (!bsModal) return;
+          modalTitle.textContent = item.title;
+          modalBadge.textContent = item.badge;
+          modalDesc.textContent = item.description;
+
+          if (item.type === "card") {
+            modalBody.innerHTML = `<img src="${item.mediaUrl}" alt="${item.alt || item.title}" class="img-fluid w-100">`;
+          } else if (item.mediaUrl) {
+            if (item.mediaUrl.endsWith(".mp4")) {
+              modalBody.innerHTML = `<video src="${item.mediaUrl}" controls autoplay class="w-100" style="max-height:70vh;"></video>`;
+            } else {
+              modalBody.innerHTML = `<div class="ratio ratio-16x9"><iframe src="${item.mediaUrl}" title="${item.title}" allowfullscreen></iframe></div>`;
+            }
+          } else {
+            modalBody.innerHTML = `<div class="p-5 text-white-50"><i class="fa-solid fa-clapperboard fa-3x mb-3 text-info"></i><p class="mb-0">Vídeo em produção com <strong>${item.tool}</strong>. Assim que publicar, basta colar o link em <code>mediaUrl</code>.</p></div>`;
+          }
+          bsModal.show();
+        }
+
+        if (modalEl) {
+          modalEl.addEventListener("hidden.bs.modal", function () {
+            modalBody.innerHTML = "";
+          });
+        }
+
+        function renderMateriais(filter) {
+          if (!grid) return;
+          grid.innerHTML = "";
+          const items =
+            filter === "todos"
+              ? materiaisData
+              : materiaisData.filter((m) => m.type === filter);
+
+          items.forEach((item) => {
+            const col = document.createElement("div");
+            col.className = "col-md-6 col-lg-4";
+            const isVideo = item.type === "video";
+            const previewImg = isVideo
+              ? item.thumbUrl || item.mediaUrl
+              : item.mediaUrl;
+
+            col.innerHTML = `
+              <article class="card card-modern material-card h-100 bg-body d-flex flex-column">
+                <div class="position-relative">
+                  <img src="${previewImg}" alt="${item.alt || item.title}" class="material-thumb" onerror="this.src='https://placehold.co/960x600/0f172a/38bdf8?text=Material+Did%C3%A1tico'">
+                  ${isVideo ? `<span class="position-absolute top-50 start-50 translate-middle rounded-circle bg-dark bg-opacity-75 text-white d-inline-flex align-items-center justify-content-center" style="width:52px;height:52px;"><i class="fa-solid fa-play ms-1"></i></span>` : ""}
+                </div>
+                <div class="p-4 d-flex flex-column flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="tech-badge">${item.badge}</span>
+                  </div>
+                  <h3 class="h5 fw-bold mb-2">${item.title}</h3>
+                  <p class="text-body-secondary small lh-lg flex-grow-1 mb-3 text-justify">${item.description}</p>
+                  <button type="button" class="btn btn-outline-info btn-sm rounded-3 w-100 open-material-btn">
+                    <i class="fa-solid ${isVideo ? "fa-circle-play" : "fa-expand"} me-1"></i>
+                    ${isVideo ? "Assistir Vídeo" : "Visualizar Card"}
+                  </button>
+                </div>
+              </article>
+            `;
+            col
+              .querySelector(".open-material-btn")
+              .addEventListener("click", () => openModal(item));
+            grid.appendChild(col);
+          });
+        }
+
+        filterBtns.forEach((btn) => {
+          btn.addEventListener("click", function () {
+            filterBtns.forEach((b) => {
+              b.classList.remove("btn-cyan", "active");
+              b.classList.add("btn-outline-secondary");
+            });
+            this.classList.remove("btn-outline-secondary");
+            this.classList.add("btn-cyan", "active");
+            renderMateriais(this.dataset.filter);
+          });
+        });
+
+        renderMateriais("todos");
+      })();
+    </script>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  </body>
+</html>
