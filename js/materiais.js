@@ -32,6 +32,16 @@
       tool: "Card Didático",
     },
     {
+      type: "card",
+      badge: "HTML • Semântico",
+      title: "Estruturação Semântica em HTML",
+      description:
+        "Aprenda a criar estruturas semânticas em HTML para melhorar a acessibilidade e o SEO do seu código.",
+      mediaUrl: "assets/infografico-html-semantico.png",
+      alt: "Infográfico sobre Estruturação Semântica em HTML",
+      tool: "Card Didático",
+    },
+    {
       type: "video",
       badge: "Vídeo • Google Veo",
       title: "Introdução ao Desenvolvimento Web",
